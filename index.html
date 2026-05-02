@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+}
+
+/* 🌈 BACKGROUND */
+body {
+    background: linear-gradient(
+        45deg,
+        #ff0000,
+        #ff7300,
+        #fffb00,
+        #48ff00,
+        #00ffd5,
+        #002bff,
+        #7a00ff,
+        #ff00c8
+    );
+    background-size: 400% 400%;
+    animation: bg 4s linear infinite;
+}
+
+@keyframes bg {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* 📦 ENVELOPE */
+.envelope {
+    width: 520px;
+    height: 320px;
+    background: #ff4d6d;
+    position: relative;
+    cursor: pointer;
+    border-radius: 12px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.4);
+}
+
+/* flap */
+.envelope::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 260px solid transparent;
+    border-right: 260px solid transparent;
+    border-top: 160px solid #ff758f;
+    transform-origin: top;
+    transition: 0.7s ease;
+}
+
+/* 💌 CARD */
+.card {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #fff8e1, #fff3c4);
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    opacity: 0;
+    transform: translateY(60px);
+    transition: 0.7s ease;
+
+    border-radius: 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    border: 2px solid rgba(255, 215, 0, 0.4);
+}
+
+/* 🖼️ IMAGE */
+.card img {
+    width: 200px;
+    height: 200px;
+    border-radius: 12px;
+    object-fit: cover;
+    margin-bottom: 10px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* ✨ OPEN TEXT */
+.openText {
+    position: absolute;
+    top: 45%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(-8deg);
+    font-size: 70px;
+    font-family: "Brush Script MT", cursive;
+    color: rgba(255,255,255,0.95);
+    font-weight: bold;
+    letter-spacing: 5px;
+    text-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    z-index: 10;
+    pointer-events: none;
+    transition: 0.5s ease;
+}
+
+/* 🎉 ANIMATED HAPPY BIRTHDAY TEXT */
+.card h1 {
+    font-family: Georgia, serif;
+    font-size: 42px;
+    margin: 10px 0;
+
+    background: linear-gradient(
+        90deg,
+        #ff0000,
+        #ff7300,
+        #fffb00,
+        #48ff00,
+        #00ffd5,
+        #002bff,
+        #7a00ff,
+        #ff00c8
+    );
+    background-size: 300% 300%;
+    animation: textMove 3s linear infinite;
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    text-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+@keyframes textMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* TEXT */
+.card p {
+    font-family: Georgia, serif;
+    color: #5c4a1d;
+    font-size: 16px;
+    text-align: center;
+    padding: 0 20px;
+}
+
+/* OPEN EFFECT */
+.envelope.open::before {
+    transform: rotateX(180deg);
+}
+
+.envelope.open .card {
+    opacity: 1;
+    transform: translateY(-180px);
+}
+
+.envelope.open .openText {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.5);
+}
+
+/* ❤️ HEARTS */
+.heart {
+    position: fixed;
+    color: red;
+    font-size: 20px;
+    animation: fall linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    0% { transform: translateY(-10vh); opacity: 1; }
+    100% { transform: translateY(110vh); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="envelope" onclick="openEnvelope(this)">
+
+    <div class="openText">OPEN</div>
+
+    <div class="card">
+        <img src="https://i.imgur.com/DsnZ0cv.jpeg">
+
+        <h1>🎉 Happy Birthday 🎉</h1>
+
+        <p>හැමදාම සතුටින් පරිස්සමින් ඉන්න ඔනේ ❤️</p>
+    </div>
+
+</div>
+
+<script>
+let interval;
+
+function openEnvelope(el){
+    el.classList.toggle("open");
+
+    if(el.classList.contains("open")){
+        startHearts();
+    } else {
+        stopHearts();
+    }
+}
+
+/* ❤️ HEART RAIN */
+function startHearts(){
+
+    interval = setInterval(() => {
+
+        for(let i=0; i<8; i++){
+            let h = document.createElement("div");
+            h.classList.add("heart");
+            h.innerHTML = "❤️";
+
+            h.style.left = Math.random()*100 + "vw";
+            h.style.top = "-10vh";
+            h.style.fontSize = (12 + Math.random()*25) + "px";
+            h.style.animationDuration = (4 + Math.random()*4) + "s";
+
+            document.body.appendChild(h);
+
+            setTimeout(()=> h.remove(), 9000);
+        }
+
+    }, 400);
+}
+
+function stopHearts(){
+    clearInterval(interval);
+}
+</script>
+
+</body>
+</html>
